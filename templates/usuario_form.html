@@ -1,0 +1,62 @@
+{# Pantalla 5: Formulario para añadir o editar un usuario #}
+{% extends 'base.html' %}
+{% block titulo %}{{ 'Añadir usuario' if es_nuevo else 'Perfil del usuario' }}{% endblock %}
+{% block contenido %}
+<h2 class="text-utng mb-3">{{ 'Añadir usuario' if es_nuevo else 'Perfil del usuario' }}</h2>
+
+{# data-areas manda las áreas y carreras al JavaScript para llenar el select de carrera #}
+<form method="post" class="row g-3" data-validar data-areas='{{ AREAS|tojson }}' novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="col-12 col-md-6">
+    <label for="matricula" class="form-label">Matrícula</label>
+    <input id="matricula" name="matricula" class="form-control" value="{{ u.matricula }}" pattern="\d{10}"
+           title="La matrícula debe tener exactamente 10 dígitos" inputmode="numeric" maxlength="10"
+           {{ 'readonly' if not es_nuevo }} required>
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input id="nombre" name="nombre" class="form-control" value="{{ u.nombre }}" minlength="3" maxlength="60" required>
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <label for="tipo" class="form-label">Tipo de usuario</label>
+    <select id="tipo" name="tipo" class="form-select">
+      {% for t in TIPOS %}<option {{ 'selected' if u.tipo == t }}>{{ t }}</option>{% endfor %}
+    </select>
+  </div>
+
+  <div class="col-12 col-md-4 solo-carrera">
+    <label for="area" class="form-label">Área</label>
+    <select id="area" class="form-select" data-carrera="{{ u.carrera }}">
+      {% for a in AREAS %}<option {{ 'selected' if area_de_carrera(u.carrera) == a }}>{{ a }}</option>{% endfor %}
+    </select>
+  </div>
+
+  <div class="col-12 col-md-4 solo-carrera">
+    <label for="carrera" class="form-label">Carrera</label>
+    <select id="carrera" name="carrera" class="form-select"></select>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label for="correo" class="form-label">Correo</label>
+    <input id="correo" name="correo" type="email" class="form-control" value="{{ u.correo }}" maxlength="80" required>
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label for="telefono" class="form-label">Teléfono</label>
+    <input id="telefono" name="telefono" class="form-control" value="{{ u.telefono }}" pattern="\d{10}"
+           title="El teléfono debe tener exactamente 10 dígitos" inputmode="numeric" maxlength="10" required>
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary">{{ 'Añadir' if es_nuevo else 'Guardar cambios' }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('web.usuarios') }}">Salir</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{# Pantalla 1: Inicio de sesión (no usa el menú, por eso reemplaza el bloque "body") #}
+{% extends 'base.html' %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block bodyclass %}sin-menu{% endblock %}
+{% block body %}
+<section class="container-fluid">
+  <div class="row min-vh-100">
+    <aside class="col-md-5 col-lg-4 bg-utng text-white d-flex flex-column align-items-center justify-content-center text-center p-5">
+      <div class="display-1">📖</div>
+      <h1 class="h2 fw-bold mt-2">Biblioteca UTNG</h1>
+      <p class="fs-5 mb-0">Sistema de Control<br>de Acceso</p>
+    </aside>
+
+    <div class="col-md-7 col-lg-8 d-flex align-items-center justify-content-center p-4">
+      <form id="loginForm" method="post" data-validar novalidate class="w-100" style="max-width:460px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h2 class="text-utng fw-bold mb-4">Iniciar sesión</h2>
+
+        <div class="mb-3">
+          <label for="usuario" class="form-label">Usuario</label>
+          <div class="input-group">
+            <span class="input-group-text">👤</span>
+            <input id="usuario" name="usuario" class="form-control form-control-lg" placeholder="Usuario"
+                   required minlength="3" maxlength="20" autocomplete="username">
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="pass" class="form-label">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text">🔒</span>
+            <input id="pass" name="password" type="password" class="form-control form-control-lg" placeholder="Contraseña"
+                   required minlength="4" maxlength="30" autocomplete="current-password">
+            <button type="button" id="ojo" class="btn btn-outline-secondary" aria-label="Mostrar contraseña">👁</button>
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-100" type="submit">Iniciar sesión</button>
+
+        {% for tipo, mensaje in get_flashed_messages(with_categories=true) %}
+          <div class="alert alert-danger mt-3" role="alert">{{ mensaje }}</div>
+        {% endfor %}
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{# Plantilla base: barra de navegación (Bootstrap) que comparten todas las pantallas #}
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="{{ 'dark' if oscuro else 'light' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Control de Acceso{% endblock %} | Biblioteca UTNG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body class="{% block bodyclass %}con-menu{% endblock %}">
+{% block body %}
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-utng fixed-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand fw-bold" href="{{ url_for('web.inicio') }}">📖 Biblioteca UTNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'inicio' }}" href="{{ url_for('web.inicio') }}">🏠 Inicio</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'usuarios' }}" href="{{ url_for('web.usuarios') }}">👥 Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'accesos' }}" href="{{ url_for('web.accesos') }}">🚪 Accesos</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'reportes' }}" href="{{ url_for('web.menu_reportes') }}">📄 Reportes</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'estadisticas' }}" href="{{ url_for('web.estadisticas') }}">📊 Estadísticas</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if activa == 'configuracion' }}" href="{{ url_for('web.configuracion') }}">⚙ Configuración</a></li>
+        </ul>
+
+        <!-- Lector de credencial: si la persona está dentro sale, si no entra -->
+        <form class="d-flex me-lg-3 mb-2 mb-lg-0" method="post" action="{{ url_for('web.accesos') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="tipo" value="auto">
+          <input class="form-control form-control-sm campo-lector" name="matricula" placeholder="Escanea la credencial"
+                 pattern="\d{10}" title="Matrícula de 10 dígitos" aria-label="Escanear credencial" required>
+        </form>
+        <a class="btn btn-outline-light btn-sm" href="{{ url_for('web.salir') }}">⏻ Cerrar sesión</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container-xl py-4">
+  <!-- Mensajes de éxito o error (flash) -->
+  {% for tipo, mensaje in get_flashed_messages(with_categories=true) %}
+    <div class="alert {{ 'alert-success' if tipo == 'ok' else 'alert-danger' }} alert-dismissible fade show" role="alert">
+      {{ mensaje }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+  {% endfor %}
+
+  {% block contenido %}{% endblock %}
+</main>
+{% endblock %}
+
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/validaciones.js') }}"></script>
+<script src="{{ url_for('static', filename='js/grafica.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{# Pantalla 8: Gráfica de barras (la dibuja grafica.js con los datos de "puntos") #}
+{% extends 'base.html' %}
+{% block titulo %}Estadísticas{% endblock %}
+{% block contenido %}
+<h2 class="text-utng">Estadísticas</h2>
+<p class="text-body-secondary">Visualiza los accesos por día, hora o carrera.</p>
+
+<form method="get" class="row g-2 align-items-end mb-3" data-validar novalidate>
+  <div class="col-12 col-md-auto">
+    <label class="form-label mb-0">Gráfica</label>
+    <select name="tipo" class="form-select">
+      <option value="dia" {{ 'selected' if tipo == 'dia' }}>Accesos por día</option>
+      <option value="hora" {{ 'selected' if tipo == 'hora' }}>Accesos por hora</option>
+      <option value="carrera" {{ 'selected' if tipo == 'carrera' }}>Accesos por carrera</option>
+    </select>
+  </div>
+  <div class="col-6 col-md-auto"><label class="form-label mb-0">Desde</label><input type="date" name="desde" class="form-control" value="{{ desde }}" required></div>
+  <div class="col-6 col-md-auto"><label class="form-label mb-0">Hasta</label><input type="date" name="hasta" class="form-control" value="{{ hasta }}" required></div>
+  <div class="col-12 col-md-auto"><button class="btn btn-primary w-100">Generar</button></div>
+</form>
+
+{% if tipo == 'carrera' %}
+  {# Una tarjeta por área, con todas sus carreras (barras horizontales) #}
+  {% set maximo = puntos|map('last')|max if puntos else 1 %}
+  <div class="row g-3">
+    {% for area, carreras in grupos.items() %}
+      <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body">
+          <h3 class="h6 text-utng fw-bold">{{ area }}</h3>
+          {% for carrera, total in carreras %}
+            <div class="d-flex justify-content-between small mt-2"><span>{{ carrera }}</span><b>{{ total }}</b></div>
+            <div class="progress" role="img" aria-label="{{ carrera }}: {{ total }} accesos">
+              <div class="progress-bar" style="width: {{ 100 * total / maximo }}%"></div>
+            </div>
+          {% endfor %}
+        </div></div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+<div class="card"><div class="card-body">
+  <canvas id="grafica" width="900" height="420" role="img" aria-label="Gráfica de barras de accesos"
+          class="w-100" data-tipo="{{ tipo }}" data-puntos='{{ puntos|tojson }}'></canvas>
+</div></div>
+{% endif %}
+{% endblock %}

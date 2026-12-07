@@ -1,0 +1,32 @@
+{# Pantalla 3: Registro manual de entradas y salidas #}
+{% extends 'base.html' %}
+{% block titulo %}Accesos{% endblock %}
+{% block contenido %}
+<h2 class="text-utng">Control de accesos a biblioteca</h2>
+<p class="text-body-secondary">Registro y seguimiento de entradas y salidas de estudiantes y personal.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>DENTRO DE BIBLIOTECA</small><b>{{ dentro }}</b></div></div></div>
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>ENTRADAS HOY</small><b>{{ entradas_hoy }}</b></div></div></div>
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>SALIDAS HOY</small><b>{{ salidas_hoy }}</b></div></div></div>
+</div>
+
+<h3 class="h5">Registro manual de acceso</h3>
+<form method="post" class="row g-2 mb-4" data-validar novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-12 col-lg">
+    <label for="matricula" class="visually-hidden">Matrícula</label>
+    <input id="matricula" name="matricula" class="form-control" list="matriculas" placeholder="Ingresa la matrícula (ej. 2023000001)"
+           pattern="\d{10}" title="La matrícula tiene 10 dígitos" inputmode="numeric" maxlength="10" required>
+    <div class="invalid-feedback"></div>
+    <datalist id="matriculas">
+      {% for u in USUARIOS.values() %}<option value="{{ u.matricula }}">{{ u.nombre }}</option>{% endfor %}
+    </datalist>
+  </div>
+  <div class="col-6 col-lg-auto"><button class="btn btn-success w-100" name="tipo" value="entrada">↓ Registrar entrada</button></div>
+  <div class="col-6 col-lg-auto"><button class="btn btn-warning w-100" name="tipo" value="salida">↑ Registrar salida</button></div>
+</form>
+
+<h3 class="h5">Historial de accesos recientes</h3>
+{% include '_tabla_accesos.html' %}
+{% endblock %}

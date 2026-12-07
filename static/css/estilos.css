@@ -1,0 +1,181 @@
+/* ==========================================================
+   estilos.css - Estilos propios de Control de Acceso (Biblioteca UTNG)
+   Se cargan DESPUÉS de Bootstrap 5 y ajustan su apariencia
+   a los colores institucionales: azul #094880 y azul claro #3b82f6
+   ========================================================== */
+
+/* ===== Colores institucionales: se redefinen las variables de Bootstrap ===== */
+:root,
+[data-bs-theme="light"] {
+  --utng:#094880;
+  --utng-claro:#3b82f6;
+  --bs-primary:#094880;
+  --bs-primary-rgb:9,72,128;
+  --bs-link-color:#094880;
+  --bs-link-color-rgb:9,72,128;
+  --bs-link-hover-color:#3b82f6;
+  --bs-body-bg:#f1f5f9;
+  --bs-heading-color:var(--bs-body-color);
+  --bs-body-font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --utng:#60a5fa;
+  --utng-claro:#93c5fd;
+  --bs-body-bg:#0f172a;
+  --bs-link-color:#93c5fd;
+  --bs-link-color-rgb:147,197,253;
+}
+
+/* Botón primario con el azul institucional (Bootstrap usa variables por botón) */
+.btn-primary {
+  --bs-btn-bg:#094880;
+  --bs-btn-border-color:#094880;
+  --bs-btn-hover-bg:#073862;
+  --bs-btn-hover-border-color:#073862;
+  --bs-btn-active-bg:#052b4c;
+  --bs-btn-active-border-color:#052b4c;
+  --bs-btn-disabled-bg:#094880;
+  --bs-btn-disabled-border-color:#094880;
+}
+
+.btn-outline-primary {
+  --bs-btn-color:#094880;
+  --bs-btn-border-color:#094880;
+  --bs-btn-hover-bg:#094880;
+  --bs-btn-hover-border-color:#094880;
+  --bs-btn-active-bg:#094880;
+  --bs-btn-active-border-color:#094880;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color:#93c5fd;
+  --bs-btn-border-color:#93c5fd;
+  --bs-btn-hover-bg:#3b82f6;
+  --bs-btn-hover-border-color:#3b82f6;
+}
+
+/* El tema de Bootstrap usa degradados y colores en los títulos: se dejan planos */
+.btn {
+  background-image:none !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color:inherit;
+}
+
+.text-utng {
+  color:var(--utng) !important;
+}
+
+/* ===== Elementos propios ===== */
+.bg-utng {
+  background-color:#094880 !important;
+}
+
+.text-utng {
+  color:var(--utng);
+}
+
+/* Barra de navegación fija arriba: se deja espacio para que no tape el contenido */
+body.con-menu {
+  padding-top:76px;
+}
+
+.navbar .nav-link {
+  border-radius:.4rem;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  background:#3b82f6;
+  color:#fff;
+}
+
+/* Encabezado de las tablas */
+.table-utng {
+  --bs-table-bg:#094880;
+  --bs-table-color:#fff;
+  --bs-table-border-color:#094880;
+  color:#fff;
+}
+
+/* Tarjetas con un dato grande (totales) */
+.card-dato {
+  border-left:5px solid #3b82f6;
+}
+
+.card-dato small {
+  display:block;
+  color:var(--bs-secondary-color);
+  letter-spacing:.04em;
+}
+
+.card-dato b {
+  font-size:2rem;
+  color:var(--utng);
+}
+
+/* Tarjetas que funcionan como botón o enlace (menú de reportes, configuración) */
+.tile {
+  border:2px solid var(--bs-border-color);
+  cursor:pointer;
+  color:inherit;
+}
+
+.tile:hover,
+.tile.on {
+  border-color:#3b82f6;
+}
+
+.tile.on {
+  box-shadow:0 0 0 .2rem rgba(59,130,246,.25);
+}
+
+/* Login: panel azul + formulario */
+#loginForm {
+  margin:auto;
+}
+
+/* La gráfica se adapta al ancho de la pantalla */
+canvas {
+  max-width:100%;
+  height:auto;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .tile,
+  .navbar .nav-link {
+    transition:background .15s,border-color .15s;
+  }
+}
+
+/* ===== Impresión de reportes: se oculta lo que no es el reporte ===== */
+@media print {
+  header,
+  .no-print {
+    display:none !important;
+  }
+
+  body.con-menu {
+    padding-top:0;
+  }
+}
+
+/* Los enlaces del menú no se parten en dos líneas */
+.navbar .nav-link,
+.navbar .btn {
+  white-space:nowrap;
+}
+
+@media (min-width:992px) and (max-width:1199px) {
+  .navbar .nav-link {
+    padding-left:.5rem;
+    padding-right:.5rem;
+    font-size:.95rem;
+  }
+}
+
+.campo-lector {
+  min-width:12rem;
+}

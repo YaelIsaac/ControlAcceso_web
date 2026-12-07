@@ -1,0 +1,21 @@
+{# Pantalla 9: Configuración (modo claro / oscuro) #}
+{% extends 'base.html' %}
+{% block titulo %}Configuración{% endblock %}
+{% block contenido %}
+<h2 class="text-utng">⚙ Configuración</h2>
+<p class="text-body-secondary">Personaliza la apariencia visual del sistema.</p>
+
+<form method="post" class="row g-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-12 col-md-6">
+    <button class="card tile opt w-100 text-start {{ '' if oscuro else 'on' }}" name="modo" value="claro">
+      <span class="card-body"><b class="d-block">☀ Modo claro</b><span class="text-body-secondary small">Utiliza la apariencia clara del sistema. {{ '✓ Seleccionado' if not oscuro }}</span></span>
+    </button>
+  </div>
+  <div class="col-12 col-md-6">
+    <button class="card tile opt w-100 text-start {{ 'on' if oscuro }}" name="modo" value="oscuro">
+      <span class="card-body"><b class="d-block">🌙 Modo oscuro</b><span class="text-body-secondary small">Apariencia oscura para trabajar con menor luminosidad. {{ '✓ Seleccionado' if oscuro }}</span></span>
+    </button>
+  </div>
+</form>
+{% endblock %}

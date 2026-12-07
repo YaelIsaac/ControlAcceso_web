@@ -1,0 +1,19 @@
+{# Pantalla 2: Panel principal con tarjetas y accesos recientes #}
+{% extends 'base.html' %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h2 class="text-utng">Panel principal</h2>
+<p class="text-body-secondary">Resumen de la actividad de la biblioteca.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>USUARIOS REGISTRADOS</small><b>{{ total_usuarios }}</b></div></div></div>
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>ENTRADAS HOY</small><b>{{ entradas_hoy }}</b></div></div></div>
+  <div class="col-12 col-md-4"><div class="card card-dato h-100"><div class="card-body"><small>DENTRO DE BIBLIOTECA</small><b>{{ dentro }}</b></div></div></div>
+</div>
+
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h3 class="h5 mb-0">Accesos recientes</h3>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('web.inicio') }}">Actualizar</a>
+</div>
+{% include '_tabla_accesos.html' %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{# Pantalla 6: Menú con los 8 tipos de reporte #}
+{% extends 'base.html' %}
+{% block titulo %}Reportes{% endblock %}
+{% block contenido %}
+<h2 class="text-utng">Reportes</h2>
+<p class="text-body-secondary">Seleccione el tipo de reporte que desea consultar.</p>
+
+<div class="row g-3">
+  {% for clave, info in REPORTES.items() %}
+    <div class="col-12 col-sm-6 col-lg-3">
+      <a class="card tile h-100 text-decoration-none" href="{{ url_for('web.reporte', tipo=clave) }}">
+        <div class="card-body"><b class="d-block text-utng">{{ info[0] }}</b><span class="text-body-secondary small">{{ info[1] }}</span></div>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
